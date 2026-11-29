@@ -12,3 +12,8 @@ def create_user(
 ) -> UserResponse:
     created_user = user_repository.create_user(create_request=create_request)
     return created_user
+
+
+@router.get("/get-users")
+def get_users(user_repository: UserRepo) -> list[UserResponse]:
+    return user_repository.get_users()

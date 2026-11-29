@@ -25,3 +25,17 @@ class UserRepository:
                 (user.id, user.name, user.avatar_id),
             )
         return user
+
+    def get_users(self) -> list[UserResponse]:
+        with self.conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT *
+                FROM users
+                """
+            )
+            result = cur.fetchall()
+
+        return [
+            UserResponse(id=row[0], name=row[1], avatar_id=row[2]) for row in result
+        ]
