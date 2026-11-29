@@ -17,3 +17,8 @@ def create_user(
 @router.get("/get-users")
 def get_users(user_repository: UserRepo) -> list[UserResponse]:
     return user_repository.get_users()
+
+
+@router.get("/get-user/{id}")
+def get_user(user_repository: UserRepo, id: str) -> UserResponse | None:
+    return user_repository.get_user(id)
