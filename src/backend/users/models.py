@@ -18,7 +18,7 @@ class User(BaseModel):
 
 class CreateUserRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=30)
-    avatar_id: str = Field(...)
+    avatar_id: str = Field(..., max_length=10)
 
 
 class UserResponse(BaseModel):

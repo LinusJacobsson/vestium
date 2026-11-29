@@ -1,18 +1,27 @@
-from core.dependencies import DBConnection
+from secrets import token_urlsafe
+
+from psycopg import Connection
+from psycopg.rows import TupleRow
 
 from users.models import CreateUserRequest, UserResponse
 
 
 class UserRepository:
-    def __init__(self, connection: DBConnection) -> None:
+    def __init__(self, connection: Connection[TupleRow]) -> None:
         self.conn = connection
 
     def create_user(self, create_request: CreateUserRequest) -> UserResponse:
+        user = UserResponse(
+            id=token_urlsafe(7),
+            name=create_request.name,
+            avatar_id=create_request.avatar_id,
+        )
         with self.conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT into users
-                VALUES
-                ()
-"""
+                INSERT INTO users (id, name, avatar_id)
+                VALUES (%s, %s, %s)
+                """,
+                (user.id, user.name, user.avatar_id),
             )
+        return user
