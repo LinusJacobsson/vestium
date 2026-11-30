@@ -21,4 +21,9 @@ def get_users(user_repository: UserRepo) -> list[UserResponse]:
 
 @router.get("/get-user/{id}")
 def get_user(user_repository: UserRepo, id: str) -> UserResponse | None:
-    return user_repository.get_user(id)
+    return user_repository.get_user(user_id=id)
+
+
+@router.post("/delete-user/{id}")
+def delete_user(user_repository: UserRepo, id: str) -> None:
+    return user_repository.delete_user(user_id=id)

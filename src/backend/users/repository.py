@@ -40,7 +40,7 @@ class UserRepository:
             UserResponse(id=row[0], name=row[1], avatar_id=row[2]) for row in result
         ]
 
-    def get_user(self, id: str) -> UserResponse | None:
+    def get_user(self, user_id: str) -> UserResponse | None:
         with self.conn.cursor() as cur:
             cur.execute(
                 """
@@ -48,9 +48,20 @@ class UserRepository:
                 FROM users
                 WHERE id = %s
                 """,
-                (id,),
+                (user_id,),
             )
             result = cur.fetchone()
             if result is None:
                 return None
         return UserResponse(id=result[0], name=result[1], avatar_id=result[2])
+
+    def delete_user(self, user_id: str) -> None:
+        with self.conn.cursor() as cur:
+            cur.execute(
+                """
+                DELETE
+                FROM users
+                WHERE id = %s
+                """,
+                (user_id,),
+            )
