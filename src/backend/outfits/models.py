@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 
 class Outfit(BaseModel):
-    id: str = Field(..., examples=["out_123"])
+    outfit_id: str = Field(..., examples=["out_123"])
     owner_id: str = Field(..., examples=["usr_123"])
     name: str = Field(..., min_length=1, examples=["Blue suit + white shirt"])
     garments: list[Garment] = Field(..., min_length=1, examples=[...])
@@ -25,7 +25,7 @@ class CreateOutfitRequest(BaseModel):
 
 
 class OutfitResponse(BaseModel):
-    id: str = Field(...)
+    outfit_id: str = Field(...)
     owner_id: str = Field(...)
     name: str = Field(...)
     garments: list[Garment] = Field(...)
