@@ -5,7 +5,7 @@ from fastapi import Depends, Request
 from psycopg import Connection
 from psycopg.rows import TupleRow
 
-from .database import Database
+from core.database import Database
 
 
 def get_database(request: Request) -> Database:

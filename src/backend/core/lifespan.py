@@ -1,10 +1,11 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from core.config import settings
-from core.database import Database
 from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
+
+from core.config import settings
+from core.database import Database
 
 
 @asynccontextmanager
