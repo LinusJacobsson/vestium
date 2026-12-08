@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 class Garment(BaseModel):
     garment_id: str = Field(..., examples=["gmt_123"])
     owner_id: str = Field(..., examples=["usr_123"])
+    name: str = Field(..., min_length=1, examples=["Blue suit", "White shirt"])
     category: str = Field(..., examples=["Shirt", "Dress"])
     color: str = Field(..., examples=["Green", "Red"])
     brand: str = Field(..., examples=["Suit Supply", "Prada"])
